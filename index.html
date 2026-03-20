@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFC เกรียนๆ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    :root {
+      --bg1: #111;
+      --bg2: #1f1f1f;
+      --card: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.15);
+      --text: #fff;
+      --sub: rgba(255,255,255,0.8);
+      --accent: #ffd54f;
+      --accent2: #ff9800;
+      --info: #00e5ff;
+      --danger: #ff4d4d;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #2a2a2a 0%, transparent 35%),
+        radial-gradient(circle at bottom right, #222 0%, transparent 35%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), #000);
+      overflow-x: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    /* background วิ่ง */
+    .bg-text {
+      position: absolute;
+      width: 200%;
+      font-size: clamp(30px, 7vw, 80px);
+      color: rgba(255,255,255,0.03);
+      white-space: nowrap;
+      animation: slide 20s linear infinite;
+    }
+
+    .bg-text.one { top: 10%; }
+    .bg-text.two { top: 40%; animation-duration: 26s; }
+    .bg-text.three { top: 70%; animation-duration: 32s; }
+
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* card */
+    .card {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      z-index: 2;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--danger);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.6; }
+    }
+
+    /* 🔥 รูปแบบใหม่ (เต็มจริง) */
+    .image-wrap {
+      width: 100%;
+      margin-bottom: 20px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .image-wrap img {
+      width: 100%;
+      height: auto;      /* สำคัญ */
+      display: block;
+      object-fit: contain; /* ไม่ครอป */
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 46px);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      font-size: clamp(16px, 3.5vw, 22px);
+      color: var(--sub);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.25);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px dashed rgba(255,255,255,0.2);
+      line-height: 1.7;
+    }
+
+    .highlight {
+      color: var(--info);
+      font-weight: bold;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      min-width: 160px;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #111;
+    }
+
+    .btn-sub {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden-msg {
+      display: none;
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(124,255,178,0.1);
+      color: #baffd1;
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* 📱 มือถือ */
+    @media (max-width: 480px) {
+      .card {
+        padding: 16px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-text one">สแกนมาทำไมก่อน 😂</div>
+  <div class="bg-text two">โดนปั่นแล้ว 555</div>
+  <div class="bg-text three">อยากรู้อะไรนักหนา 😏</div>
+
+  <div class="card">
+    <div class="badge">ระบบจับคนอยากรู้</div>
+
+    <div class="image-wrap">
+      <img src="https://i.pinimg.com/736x/70/f7/a0/70f7a070665b34a456809a905eb5f45e.jpg">
+    </div>
+
+    <h1>ยินดีด้วย 😂</h1>
+
+    <p class="sub">
+      คุณสแกน NFC สำเร็จ<br>
+      และ... <span class="highlight">โดนปั่นแล้ว</span>
+    </p>
+
+    <div class="box">
+      ไม่มีอะไรจริงๆ 🤣<br>
+      แค่อยากรู้ว่าใครจะสแกน<br>
+      และคุณก็คือเหยื่อ 😎
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-main" onclick="showMessage()">ยอมแล้ววว</button>
+      <button class="btn-sub" onclick="changeText()">ยังไม่เชื่อ</button>
+    </div>
+
+    <div id="hiddenMsg" class="hidden-msg">
+      โอเค ยอมรับแล้วใช่ไหม 🤝<br>
+      ขอให้ไม่โดนเพื่อนเอาคืน 😂
+    </div>
+
+    <div class="footer">
+      เว็บนี้สร้างมาเพื่อปั่นล้วนๆ
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("hiddenMsg").style.display = "block";
+    }
+
+    function changeText() {
+      document.querySelector(".box").innerHTML = `
+        ยังไม่เชื่ออีกเหรอ 😂<br>
+        เฉลยเลยละกัน...<br>
+        ไม่มีอะไรจริงๆ 555
+      `;
+    }
+  </script>
+
+</body>
+</html>
